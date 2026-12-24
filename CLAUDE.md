@@ -19,7 +19,7 @@ Run a single Vitest test file: `npx vitest run src/lib/game/clues.test.ts`
 
 This is a **fully static SvelteKit app** (adapter-static, SSR disabled, prerendered) deployed to GitHub Pages. There is no server. It's a geography guessing game where players narrow down a secret country using clues.
 
-**Svelte 5 runes mode is forced project-wide** (`compilerOptions.runes: true` in svelte.config.js). Use `$state`, `$derived`, `$effect` — not stores.
+**Svelte 5 runes mode is forced project-wide** (`compilerOptions.runes: true` in vite.config.ts). Use `$state`, `$derived`, `$effect` — not stores.
 
 ### Data pipeline
 

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { game } from '$lib/game/gameState.svelte.js';
-	import { clueToString } from '$lib/game/clueText.js';
-	import { countries, countriesList } from '$lib/game/countries.js';
-	import { getRemainingCountries } from '$lib/game/clues.js';
+	import { game } from '#lib/game/gameState.svelte.js';
+	import { clueToString } from '#lib/game/clueText.js';
+	import { countries, countriesList } from '#lib/game/countries.js';
+	import { getRemainingCountries } from '#lib/game/clues.js';
 
 	const allCountryNames = countriesList.map((id) => countries[id].names[0]).sort();
 
@@ -127,7 +127,7 @@
 
 <main>
 	{#if game.gameOver}
-		<div class="banner" class:won={game.won} class:lost={!game.won}>
+		<div class={['banner', game.won ? 'won' : 'lost']}>
 			<p>{game.won ? 'Correct!' : 'The correct answer was:'}</p>
 			<strong>{game.answer}</strong>
 			<button onclick={startNewGame}>Play Again</button>
@@ -177,8 +177,8 @@
 		<h2 class="section-label">Clues</h2>
 		<ul class="clues">
 			{#each game.clues as clue, i}
-				{@const flash = flashResult?.[i]}
-				<li class="clue" class:correct={flash === true} class:wrong={flash === false}>
+				{const flash = $derived(flashResult?.[i])}
+				<li class={['clue', { correct: flash === true, wrong: flash === false }]}>
 					{clueToString(clue)}
 				</li>
 			{/each}
